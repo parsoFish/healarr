@@ -1,6 +1,6 @@
 # healarr — Claude Instructions
 
-A Go daemon that watches a Plex/*arr media stack on two nodes (a Pi and a NAS), runs health checks, records decisions in SQLite and sends a daily digest. README.md has the phases, the CLI examples and the first-run table; `docs/runbook.md` has setup on each host; `docs/superpowers/` holds the specs, plans and ADRs. Read the ADR a change touches before changing the behaviour it records.
+A Go daemon that watches a Plex/*arr media stack on two nodes (a Pi and a NAS), runs health checks, records decisions in SQLite and sends a daily digest. README.md has the phases, the CLI examples and the first-run table; `docs/runbook.md` has setup on each host; `docs/superpowers/` holds the specs and plans; the ADRs are in `docs/decisions.md`. Read the ADR a change touches before changing the behaviour it records.
 
 ## Layout
 
@@ -16,9 +16,9 @@ A Go daemon that watches a Plex/*arr media stack on two nodes (a Pi and a NAS), 
 
 ## Test
 
-The CI workflow (`.github/workflows/ci.yml`) runs `go vet ./...` and `go test ./... -race -cover`, then cross-builds both node binaries; run the same before a commit.
+The CI workflow (`.github/workflows/ci.yml`) runs `go vet ./...`, `go test ./... -race -cover` and golangci-lint, then cross-builds both node binaries; run `make test` and `make lint` before a commit.
 
-- `make test` (vet and race tests with coverage) and `make lint` (vet and golangci-lint).
+- `make test` (race tests with coverage) and `make lint` (vet and golangci-lint).
 - Tests sit beside the package they test (`*_test.go`) and assert values with real-shaped fixtures (a config file, an API body); a change that is not trivial gets one.
 
 ## Commits and branches
